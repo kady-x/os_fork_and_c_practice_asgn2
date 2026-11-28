@@ -1,0 +1,22 @@
+Mohamed Tarek ElKady - 24100623
+CSE233 - Operating Systems
+Assignment 2
+
+1. Explain each one and what it does (Code)
+  - fork( ) in C: This code creates a child process using `fork()` and prints their Process ID from both the original parent and the new child process
+  - gcc <program_name> -o <compiled_Program_name>: compiles our C code
+  - ./<compiled_Program_name>: runs our compiled program
+  - sleep 300 &: Starts a new process that does nothing (sleep)
+  - jobs: lists all the currently running processes
+  - ps aux | grep sleep: List all processes we started
+  - kill <PID>: kill/stop a process
+  - kill -STOP <PID>: Pause a process
+  - kill -CONT <PID>: Continue a process
+  - Linker (Code): `file1.c` is a single printing method while `file2.c` calls our method, `gcc file1.c file2.c -o output_program` compiles them both to run them at the same time
+  - Loader (Code): `simple-program.c` is exactly as it is, a simple program printing text
+
+2. Explain what is the job of the Linker
+  - The linker basically combines files and libraries into a single executable file before execution
+
+3. Explain what is the job of the Loader
+  - The loader loads that executable (Created by the Linker) into main memory and starts it 
