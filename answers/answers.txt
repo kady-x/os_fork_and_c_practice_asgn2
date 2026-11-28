@@ -3,20 +3,27 @@ CSE233 - Operating Systems
 Assignment 2
 
 1. Explain each one and what it does (Code)
-  - fork( ) in C: This code creates a child process using `fork()` and prints their Process ID from both the original parent and the new child process
-  - gcc <program_name> -o <compiled_Program_name>: compiles our C code
-  - ./<compiled_Program_name>: runs our compiled program
-  - sleep 300 &: Starts a new process that does nothing (sleep)
-  - jobs: lists all the currently running processes
-  - ps aux | grep sleep: List all processes we started
-  - kill <PID>: kill/stop a process
-  - kill -STOP <PID>: Pause a process
-  - kill -CONT <PID>: Continue a process
-  - Linker (Code): `file1.c` is a single printing method while `file2.c` calls our method, `gcc file1.c file2.c -o output_program` compiles them both to run them at the same time
-  - Loader (Code): `simple-program.c` is exactly as it is, a simple program printing text
+  - fork_in_c/process_creation.c: This code creates a child process using `fork()` and prints the Process ID (`getpid()`) from both the original parent process (`pid > 0`) and the new child process (`pid == 0`), or prints an error if `fork()` fails (`pid < 0`).
+  - gcc <program_name> -o <compiled_program_name>: Compiles our C code into an executable.
+  - ./<compiled_program_name>: Runs our compiled program.
+  - sleep 300 &: Starts a new background process that sleeps for 300 seconds.
+  - jobs: Lists all currently running background jobs in the shell.
+  - ps aux | grep sleep: Lists running processes filtered for `sleep` to find its PID.
+  - kill <PID>: Stops/terminates the process with the given PID.
+  - kill -STOP <PID>: Pauses (suspends) the process with the given PID.
+  - kill -CONT <PID>: Resumes the paused process with the given PID.
+  - Linker (linker/file1.c and linker/file2.c): `file1.c` defines `hello()` which prints a message, while `file2.c` declares `hello()` and calls it inside `main()`. Compiling them into object files (`file1.o` and `file2.o`) and linking them together produces `linker/combined_program`.
+  - Loader (loader/simple_program.c): A simple C program that uses `printf()` from `<stdio.h>` to print text, used with `ldd` to inspect the shared libraries loaded dynamically at runtime.
 
 2. Explain what is the job of the Linker
-  - The linker basically combines files and libraries into a single executable file before execution
+  - The linker combines object code files (`.o`) and libraries into a single executable file before execution, resolving symbol references (such as matching the `hello()` call in `file2.c` to its definition in `file1.c`).
 
 3. Explain what is the job of the Loader
-  - The loader loads that executable (Created by the Linker) into main memory and starts it 
+  - The loader loads the executable file (created by the linker) from disk into main memory (RAM), loads any required dynamic shared libraries, and starts executing the program.
+
+4. Explain what the Makefile does
+  - `CC = gcc` and `CFLAGS = -Wall -Wextra -g`: Sets the compiler to `gcc` and enables compiler warnings and debug symbols.
+  - `all: $(TARGETS)`: Default target that builds all three executables: `loader/simple_program`, `linker/combined_program`, and `fork_in_c/process_creation`.
+  - `$(TARGET1)` and `$(TARGET3)`: Compiles `loader/simple_program.c` and `fork_in_c/process_creation.c` directly into their executables.
+  - `$(TARGET2)` and `linker/%.o: linker/%.c`: Compiles `linker/file1.c` and `linker/file2.c` separately into `.o` object files using `-c`, then links both object files into `linker/combined_program`.
+  - `.PHONY: all clean` and `clean`: Ensures `all` and `clean` are treated as commands rather than file names, and `make clean` removes all compiled executables and `linker/*.o` object files using `rm -f`.
