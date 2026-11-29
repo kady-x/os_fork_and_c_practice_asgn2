@@ -53,6 +53,10 @@ make clean
 
 Screenshots of compiling and running each example on Linux can be placed in `screenshots/`.
 
+![Make running](./screenshots/running_make.png)
+
+![CMDs Running](./screenshots/running_commands.png)
+
 ## Code Structure
 
 - `fork_in_c/` - Contains `process_creation.c` demonstrating `fork()` and `getpid()`.
